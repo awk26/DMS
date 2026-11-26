@@ -1,12 +1,12 @@
 {
   "sp": {
-    "entityId": "https://employeeconnect.jmbaxi.com/saml/metadata/",
+    "entityId": "https://uatjmbvault.jmbaxi.com/auth/saml/metadata",
     "assertionConsumerService": {
-      "url": "https://employeeconnect.jmbaxi.com/saml/acs",
+      "url": "https://uatjmbvault.jmbaxi.com/auth/saml/acs",
       "binding": "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
     },
     "singleLogoutService": {
-      "url": "https://employeeconnect.jmbaxi.com/saml/sls",
+      "url": "https://uatjmbvault.jmbaxi.com/auth/saml/sls",
       "binding": "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
     },
     "NameIDFormat": "urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified"
