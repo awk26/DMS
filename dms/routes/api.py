@@ -299,30 +299,8 @@ def auth_options():
     )
 
 
-@bp.post("/auth/setup")
-def initial_setup():
-    from .auth import _setup_allowed
-    if db.session.execute(select(func.count(User.id))).scalar() > 0:
-        return jsonify(ok=False, error="Initial setup has already been completed.", code="conflict"), 409
-    if not _setup_allowed():
-        return jsonify(ok=False, error="Initial setup must be completed from the server or explicitly enabled.",
-                       code="setup_forbidden"), 403
-    failure = _check_csrf()
-    if failure is not None:
-        return failure
-    data = _body()
-    username = (data.get("username") or "").strip().lower()
-    password = data.get("password") or ""
-    if not username or len(username) > 150:
-        raise ValidationError("Choose a user name.")
-    if password != (data.get("password2") or ""):
-        raise ValidationError("The passwords do not match.")
-    check_password_policy(password)
-    user_id = sp.call_one("sp_user_create", username, data.get("email"), (data.get("display_name") or "").strip(),
-                          hash_password(password), "local", "Admin")["user_id"]
-    log_activity("admin", "setup", f"Initial administrator '{username}' created", user_id)
-    db.session.commit()
-    return jsonify(ok=True, user={"id": user_id, "username": username}), 201
+# Sign-in is single sign-on (ADFS) only: there is no password login, self-registration or password-based
+# first-administrator setup. Users are created on their first SSO sign-in (routes/auth.py acs).
 
 
 def _need(action, obj, message=None):
